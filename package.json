@@ -1,0 +1,22 @@
+{
+  "name": "social-boost",
+  "version": "1.0.0",
+  "description": "SOCIAL BOOST — Playful cartoon / retro-brutalist social media account management web application for Instagram and TikTok.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "NODE_ENV=development node server/server.js",
+    "test": "node tests/run_tests.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "social-media",
+    "instagram",
+    "tiktok",
+    "pwa",
+    "oauth2"
+  ],
+  "license": "MIT"
+}

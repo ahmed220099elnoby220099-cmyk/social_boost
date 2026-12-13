@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF6B6B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SOCIAL BOOST" />
+  <title>SOCIAL BOOST — Playful Social Media Management</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/style.css" />
+  <link rel="stylesheet" href="/src/css/responsive.css" />
+  <link rel="stylesheet" href="/src/css/animations.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#welcome" class="brand-logo" data-route="welcome" aria-label="SOCIAL BOOST Home">
+          <span class="brand-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13 2L4 14H11L9 22L20 10H13L13 2Z" fill="#FFD166" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">SOCIAL <span>BOOST</span></span>
+        </a>
+
+        <div class="topbar-actions">
+          <div id="global-cooldown-pill" class="cooldown-pill hidden" aria-live="polite">
+            <span class="pill-dot"></span>
+            <span id="global-cooldown-timer">07:00</span>
+          </div>
+          <button id="header-auth-btn" class="btn btn-sm btn-yellow" type="button">
+            Sign In
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace-frame">
+      <!-- Desktop / Tablet Sidebar Navigation -->
+      <aside class="sidebar" aria-label="Primary Navigation">
+        <nav class="sidebar-nav">
+          <button class="nav-item" data-route="welcome" type="button">
+            <span class="nav-ico">🏠</span><span>Welcome</span>
+          </button>
+          <button class="nav-item" data-route="dashboard" type="button">
+            <span class="nav-ico">⚡</span><span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-route="connect" type="button">
+            <span class="nav-ico">🔗</span><span>Connect</span>
+          </button>
+          <button class="nav-item" data-route="search" type="button">
+            <span class="nav-ico">🔍</span><span>Target Search</span>
+          </button>
+          <button class="nav-item" data-route="preview" type="button">
+            <span class="nav-ico">🪪</span><span>Account Preview</span>
+          </button>
+          <button class="nav-item" data-route="request" type="button">
+            <span class="nav-ico">🚀</span><span>Request Details</span>
+          </button>
+          <button class="nav-item" data-route="status" type="button">
+            <span class="nav-ico">📜</span><span>Request History</span>
+          </button>
+          <button class="nav-item" data-route="accounts" type="button">
+            <span class="nav-ico">🗂️</span><span>Accounts</span>
+          </button>
+          <button class="nav-item" data-route="settings" type="button">
+            <span class="nav-ico">⚙️</span><span>Settings</span>
+          </button>
+          <button id="nav-admin-desktop" class="nav-item nav-admin hidden" data-route="admin" type="button">
+            <span class="nav-ico">🛡️</span><span>Admin</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-sticker-note">
+          <div class="tape-strip"></div>
+          <strong>Official API First</strong>
+          <p>Zero password storage. Encrypted OAuth tokens &amp; strict 7-min cooldowns.</p>
+        </div>
+      </aside>
+
+      <!-- Main Content Area (10 Views) -->
+      <main id="main-content" class="main-content">
+
+        <!-- 1. WELCOME / PLATFORM SELECTION -->
+        <section id="view-welcome" class="page-view active" aria-labelledby="welcome-heading">
+          <div class="hero-scrapbook card card-cream">
+            <div class="sticker sticker-star float-slow" aria-hidden="true">★</div>
+            <div class="sticker sticker-bolt float-delayed" aria-hidden="true">⚡</div>
+
+            <div class="hero-badge">PLAYFUL SOCIAL STUDIO</div>
+            <h1 id="welcome-heading" class="hero-title">
+              Manage Your Socials With <span class="highlight-coral">Cartoon Punch</span>
+            </h1>
+            <p class="hero-subtitle">
+              Connect Instagram or TikTok via official OAuth, inspect target accounts safely, and track every request with real server-side validation.
+            </p>
+
+            <!-- Cartoon Social Media Illustration -->
+            <div class="hero-illustration" aria-hidden="true">
+              <svg viewBox="0 0 360 130" class="doodle-svg" fill="none">
+                <rect x="14" y="22" width="102" height="84" rx="18" fill="#FFB5A7" stroke="#1A1A1A" stroke-width="3"/>
+                <circle cx="44" cy="52" r="14" fill="#FFF6E9" stroke="#1A1A1A" stroke-width="3"/>
+                <path d="M68 46H100M68 62H92" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+                <path d="M30 84H96" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+
+                <path d="M126 64C146 38 164 88 184 64" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+                <rect x="192" y="14" width="150" height="98" rx="20" fill="#FFD166" stroke="#1A1A1A" stroke-width="3"/>
+                <circle cx="228" cy="48" r="16" fill="#FF6B6B" stroke="#1A1A1A" stroke-width="3"/>
+                <path d="M222 48L227 53L236 42" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="254" y="34" width="70" height="14" rx="7" fill="#FFF" stroke="#1A1A1A" stroke-width="2.5"/>
+                <rect x="254" y="56" width="52" height="12" rx="6" fill="#FFF" stroke="#1A1A1A" stroke-width="2.5"/>
+                <rect x="212" y="80" width="112" height="16" rx="8" fill="#4ECDC4" stroke="#1A1A1A" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>1. Pick Your Platform</h2>
+            <span class="pill-tag">Instagram &amp; TikTok</span>
+          </div>
+
+          <div class="platform-grid">
+            <button id="welcome-card-instagram" class="platform-card card" data-platform="instagram" type="button">
+              <div class="platform-card-top">
+                <div class="platform-icon ig-bg" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="#1A1A1A" stroke-width="2.4" fill="#FFFFFF"/>
+                    <circle cx="12" cy="12" r="4" stroke="#1A1A1A" stroke-width="2.4"/>
+                    <circle cx="17.2" cy="6.8" r="1.3" fill="#1A1A1A"/>
+                  </svg>
+                </div>
+                <span class="select-chip">Select</span>
+              </div>
+              <h3>Instagram</h3>
+              <p>Business &amp; Creator OAuth connection, Business Discovery search, and official insights sync.</p>
+            </button>
+
+            <button id="welcome-card-tiktok" class="platform-card card" data-platform="tiktok" type="button">
+              <div class="platform-card-top">
+                <div class="platform-icon tt-bg" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path d="M14 4V14.5C14 16.433 12.433 18 10.5 18C8.567 18 7 16.433 7 14.5C7 12.567 8.567 11 10.5 11C11.05 11 11.57 11.12 12.03 11.34" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M14 4C14.7 6.5 16.7 8 19 8" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="select-chip">Select</span>
+              </div>
+              <h3>TikTok</h3>
+              <p>TikTok Login Kit v2 with PKCE, encrypted tokens, and official profile stats sync.</p>
+            </button>
+          </div>
+
+          <div class="welcome-cta-row">
+            <button id="welcome-continue-btn" class="btn btn-lg btn-coral" type="button">
+              Continue to Account Connection →
+            </button>
+            <button id="welcome-dashboard-btn" class="btn btn-lg btn-white" type="button">
+              Open Dashboard
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. ACCOUNT CONNECTION -->
+        <section id="view-connect" class="page-view" aria-labelledby="connect-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">SECURE AUTHORIZATION</span>
+              <h1 id="connect-heading">Connect Social Account</h1>
+            </div>
+            <div id="connect-status-badge" class="status-pill status-neutral">Not Connected</div>
+          </div>
+
+          <div id="connect-error-banner" class="alert-box alert-error hidden" role="alert"></div>
+
+          <div class="card card-white">
+            <div class="form-group">
+              <label class="field-label">Select Platform</label>
+              <div class="segmented-control">
+                <button id="connect-plat-ig" class="seg-btn active" data-connect-platform="instagram" type="button">Instagram</button>
+                <button id="connect-plat-tt" class="seg-btn" data-connect-platform="tiktok" type="button">TikTok</button>
+              </div>
+            </div>
+
+            <div class="consent-box">
+              <h3>Explicit User Consent</h3>
+              <p>SOCIAL BOOST uses official OAuth 2.0 authorization. We <strong>never</strong> ask for or store your Instagram or TikTok password.</p>
+              <ul id="connect-scopes-list" class="scope-list"></ul>
+              <label class="checkbox-row">
+                <input id="connect-consent-checkbox" type="checkbox" />
+                <span>I consent to authorize SOCIAL BOOST with the read/management permissions listed above.</span>
+              </label>
+            </div>
+
+            <div class="action-stack">
+              <button id="start-official-oauth-btn" class="btn btn-lg btn-coral" type="button">
+                Authorize via Official OAuth 2.0
+              </button>
+            </div>
+          </div>
+
+          <!-- Sandbox Test Mode Card (for local testing when live developer keys aren't set) -->
+          <div id="sandbox-connect-card" class="card card-peach">
+            <div class="tape-strip"></div>
+            <div class="card-badge-row">
+              <span class="pill-tag">SANDBOX TEST MODE</span>
+              <span class="muted-note">Local Development &amp; QA</span>
+            </div>
+            <h3>Connect a Sandbox Test Account</h3>
+            <p class="small-text">
+              Test account connection, expiration handling, 7-minute cooldowns, and request history locally without live Meta/TikTok developer keys.
+            </p>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="sandbox-username-input">Test Handle</label>
+                <input id="sandbox-username-input" class="input-box" type="text" placeholder="e.g. creator_studio" maxlength="30" />
+              </div>
+              <label class="checkbox-row">
+                <input id="sandbox-expired-checkbox" type="checkbox" />
+                <span>Simulate an expired token (for testing reauthorization)</span>
+              </label>
+            </div>
+            <button id="connect-sandbox-btn" class="btn btn-md btn-yellow" type="button">
+              Connect Sandbox Account
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. MAIN DASHBOARD -->
+        <section id="view-dashboard" class="page-view" aria-labelledby="dashboard-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">CONTROL CENTER</span>
+              <h1 id="dashboard-heading">Welcome back!</h1>
+            </div>
+            <button class="btn btn-sm btn-white" data-route="connect" type="button">+ Connect</button>
+          </div>
+
+          <!-- Connected Account Summary + Cooldown Widget -->
+          <div class="dashboard-top-grid">
+            <div id="dashboard-account-card" class="card card-white">
+              <div class="account-summary-header">
+                <div id="dash-avatar" class="avatar-circle">SB</div>
+                <div class="account-meta">
+                  <div class="account-meta-top">
+                    <span id="dash-platform-badge" class="pill-tag">No Platform</span>
+                    <span id="dash-conn-status" class="status-pill status-neutral">Disconnected</span>
+                  </div>
+                  <h3 id="dash-account-name">No Account Connected</h3>
+                  <p id="dash-account-sub" class="small-text">Connect Instagram or TikTok to get started.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-yellow">
+              <div class="cooldown-widget-top">
+                <span class="pill-tag">COOLDOWN TIMER</span>
+                <span id="dash-cooldown-badge" class="status-pill status-ok">Ready</span>
+              </div>
+              <div id="dash-cooldown-clock" class="big-clock">00:00</div>
+              <p id="dash-cooldown-desc" class="small-text">No active cooldown. Ready to start a request.</p>
+            </div>
+          </div>
+
+          <!-- Service Selection (Section 7) -->
+          <div class="section-header">
+            <h2>Select Platform &amp; Service</h2>
+            <span class="pill-tag">API Transparent</span>
+          </div>
+
+          <div class="card card-white">
+            <div class="form-group">
+              <label class="field-label">Active Platform</label>
+              <div class="segmented-control">
+                <button id="dash-plat-ig" class="seg-btn active" data-dash-platform="instagram" type="button">Instagram</button>
+                <button id="dash-plat-tt" class="seg-btn" data-dash-platform="tiktok" type="button">TikTok</button>
+              </div>
+            </div>
+
+            <div id="service-cards-grid" class="service-grid"></div>
+
+            <div class="dashboard-cta-row">
+              <button id="dash-go-search-btn" class="btn btn-lg btn-coral" type="button">
+                Search Target Account →
+              </button>
+              <button id="dash-go-request-btn" class="btn btn-lg btn-teal" type="button">
+                Go to Request Card
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Navigation & Recent Requests -->
+          <div class="dashboard-bottom-grid">
+            <div class="card card-white">
+              <div class="card-header-inline">
+                <h3>Recent Requests</h3>
+                <button class="btn btn-xs btn-white" data-route="status" type="button">View All</button>
+              </div>
+              <div id="dash-recent-requests" class="compact-list"></div>
+            </div>
+
+            <div class="card card-cream">
+              <h3>Quick Navigation</h3>
+              <div class="quick-nav-grid">
+                <button class="quick-tile" data-route="search" type="button">🔍<span>Target Search</span></button>
+                <button class="quick-tile" data-route="accounts" type="button">🗂️<span>Manage Accounts</span></button>
+                <button class="quick-tile" data-route="status" type="button">📜<span>History</span></button>
+                <button class="quick-tile" data-route="settings" type="button">⚙️<span>Settings</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. TARGET ACCOUNT SEARCH -->
+        <section id="view-search" class="page-view" aria-labelledby="search-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">TARGET LOOKUP</span>
+              <h1 id="search-heading">Target Account Search</h1>
+            </div>
+          </div>
+
+          <div class="card card-white">
+            <form id="target-search-form" novalidate>
+              <div class="form-group">
+                <label class="field-label">Platform</label>
+                <div class="segmented-control">
+                  <button id="search-plat-ig" class="seg-btn active" data-search-platform="instagram" type="button">Instagram</button>
+                  <button id="search-plat-tt" class="seg-btn" data-search-platform="tiktok" type="button">TikTok</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="target-username-input">Target Username</label>
+                <div class="input-with-btn">
+                  <input
+                    id="target-username-input"
+                    class="input-box"
+                    type="text"
+                    placeholder="e.g. @creators or creators"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                  />
+                  <button id="target-search-submit" class="btn btn-md btn-coral" type="submit">
+                    Search
+                  </button>
+                </div>
+                <p class="helper-text">Spaces are stripped automatically and leading <code>@</code> symbols are handled.</p>
+              </div>
+            </form>
+
+            <div id="search-loading" class="loading-box hidden" aria-live="polite">
+              <div class="cartoon-spinner"></div>
+              <span>Checking account with server...</span>
+            </div>
+
+            <div id="search-error-box" class="alert-box alert-error hidden" role="alert"></div>
+          </div>
+        </section>
+
+        <!-- 5. ACCOUNT PREVIEW -->
+        <section id="view-preview" class="page-view" aria-labelledby="preview-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">VERIFIED TARGET</span>
+              <h1 id="preview-heading">Account Preview</h1>
+            </div>
+            <button class="btn btn-sm btn-white" data-route="search" type="button">← New Search</button>
+          </div>
+
+          <div id="preview-container" class="card card-white">
+            <p class="muted-note">Search for a target account first to inspect its available public details.</p>
+          </div>
+        </section>
+
+        <!-- 6. REQUEST DETAILS -->
+        <section id="view-request" class="page-view" aria-labelledby="request-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">ACTION CARD</span>
+              <h1 id="request-heading">Request Details</h1>
+            </div>
+          </div>
+
+          <div class="card card-action-hero">
+            <div class="tape-strip"></div>
+            <div class="request-summary-grid">
+              <div class="req-target-block">
+                <div id="req-target-avatar" class="avatar-circle avatar-lg">@</div>
+                <div>
+                  <span id="req-platform-pill" class="pill-tag">Instagram</span>
+                  <h2 id="req-target-handle">@select_target</h2>
+                  <p id="req-service-label" class="small-text">Service: Followers</p>
+                </div>
+              </div>
+
+              <div class="req-meta-box">
+                <div class="meta-row"><span>Selected Platform</span><strong id="req-meta-platform">—</strong></div>
+                <div class="meta-row"><span>Selected Service</span><strong id="req-meta-service">—</strong></div>
+                <div class="meta-row"><span>Target Account</span><strong id="req-meta-target">—</strong></div>
+                <div class="meta-row"><span>Official API Support</span><strong id="req-meta-api">—</strong></div>
+              </div>
+            </div>
+
+            <div id="req-cooldown-banner" class="alert-box alert-warn hidden" aria-live="polite">
+              <strong>7-Minute Cooldown Active:</strong>
+              <span id="req-cooldown-text">Please wait 07:00 before starting another request.</span>
+            </div>
+
+            <div id="req-result-banner" class="alert-box hidden" role="status"></div>
+
+            <button id="start-request-btn" class="btn btn-xl btn-coral btn-full" type="button">
+              START REQUEST
+            </button>
+          </div>
+        </section>
+
+        <!-- 7. REQUEST STATUS / HISTORY -->
+        <section id="view-status" class="page-view" aria-labelledby="status-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">EXECUTION LOG</span>
+              <h1 id="status-heading">Request History</h1>
+            </div>
+            <button id="refresh-history-btn" class="btn btn-sm btn-yellow" type="button">Refresh</button>
+          </div>
+
+          <div class="card card-white">
+            <div class="filter-bar">
+              <select id="history-filter-platform" class="input-box input-sm" aria-label="Filter by platform">
+                <option value="">All Platforms</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+              </select>
+              <select id="history-filter-status" class="input-box input-sm" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="Failed">Failed</option>
+                <option value="Processing">Processing</option>
+                <option value="Pending">Pending</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </section>
+
+        <!-- 8. USER SETTINGS -->
+        <section id="view-settings" class="page-view" aria-labelledby="settings-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">PROFILE &amp; PREFERENCES</span>
+              <h1 id="settings-heading">User Settings</h1>
+            </div>
+          </div>
+
+          <div class="card card-white">
+            <form id="settings-form">
+              <div class="form-group">
+                <label class="field-label" for="settings-username">Username (Immutable)</label>
+                <input id="settings-username" class="input-box" type="text" disabled />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="settings-display-name">Display Name</label>
+                <input id="settings-display-name" class="input-box" type="text" required minlength="2" maxlength="50" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="settings-email">Email</label>
+                <input id="settings-email" class="input-box" type="email" required />
+              </div>
+              <div class="action-row">
+                <button class="btn btn-md btn-coral" type="submit">Save Settings</button>
+                <button id="settings-logout-btn" class="btn btn-md btn-white" type="button">Sign Out</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 9. ACCOUNT MANAGEMENT -->
+        <section id="view-accounts" class="page-view" aria-labelledby="accounts-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">CONNECTED CHANNELS</span>
+              <h1 id="accounts-heading">Account Management</h1>
+            </div>
+            <button class="btn btn-sm btn-coral" data-route="connect" type="button">+ Connect Another</button>
+          </div>
+
+          <div id="accounts-list" class="accounts-grid"></div>
+        </section>
+
+        <!-- 10. ADMIN DASHBOARD -->
+        <section id="view-admin" class="page-view" aria-labelledby="admin-heading">
+          <div class="page-title-row">
+            <div>
+              <span class="eyebrow">PROTECTED CONSOLE</span>
+              <h1 id="admin-heading">Admin Dashboard</h1>
+            </div>
+            <button id="admin-refresh-btn" class="btn btn-sm btn-yellow" type="button">Refresh Stats</button>
+          </div>
+
+          <div id="admin-metrics-grid" class="kpi-grid"></div>
+
+          <div class="admin-panels-grid">
+            <div class="card card-white">
+              <h3>Service Configuration</h3>
+              <div id="admin-services-list" class="compact-list"></div>
+            </div>
+
+            <div class="card card-white">
+              <h3>Platform Connection Monitoring</h3>
+              <div id="admin-connections-list" class="compact-list"></div>
+            </div>
+          </div>
+
+          <div class="card card-white">
+            <h3>User Management</h3>
+            <div id="admin-users-list" class="compact-list"></div>
+          </div>
+
+          <div class="card card-white">
+            <h3>Recent Activity &amp; Audit Log</h3>
+            <div id="admin-activity-list" class="compact-list"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation (iPhone 390px / 414px optimized) -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bnav-item" data-route="dashboard" type="button">
+        <span>⚡</span><small>Home</small>
+      </button>
+      <button class="bnav-item" data-route="search" type="button">
+        <span>🔍</span><small>Search</small>
+      </button>
+      <button class="bnav-item" data-route="request" type="button">
+        <span>🚀</span><small>Boost</small>
+      </button>
+      <button class="bnav-item" data-route="status" type="button">
+        <span>📜</span><small>History</small>
+      </button>
+      <button class="bnav-item" data-route="accounts" type="button">
+        <span>🗂️</span><small>Accounts</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Workspace Sign-In / Profile Modal (Never asks for IG/TikTok passwords) -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card card card-cream">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">Sign In to SOCIAL BOOST</h2>
+        <button id="auth-modal-close" class="btn btn-xs btn-white" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="small-text">
+        Create or open your SOCIAL BOOST workspace profile. We never ask for your Instagram or TikTok password.
+      </p>
+      <form id="auth-modal-form">
+        <div class="form-group">
+          <label class="field-label" for="auth-username">Workspace Username</label>
+          <input id="auth-username" class="input-box" type="text" placeholder="e.g. maya_studio" required minlength="3" maxlength="30" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="auth-display-name">Display Name (optional)</label>
+          <input id="auth-display-name" class="input-box" type="text" placeholder="e.g. Maya Studio" maxlength="50" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="auth-email">Email (optional for new profile)</label>
+          <input id="auth-email" class="input-box" type="email" placeholder="maya@example.com" />
+        </div>
+        <div id="auth-modal-error" class="alert-box alert-error hidden"></div>
+        <button class="btn btn-lg btn-coral btn-full" type="submit">Continue →</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/src/js/api.js"></script>
+  <script src="/src/js/cooldown.js"></script>
+  <script src="/src/js/auth.js"></script>
+  <script src="/src/js/dashboard.js"></script>
+  <script src="/src/js/account-search.js"></script>
+  <script src="/src/js/requests.js"></script>
+  <script src="/src/js/admin.js"></script>
+  <script src="/src/js/app.js"></script>
+</body>
+</html>
